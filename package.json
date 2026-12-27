@@ -1,0 +1,8 @@
+{
+  "name": "gamehot-status-runner",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node run.mjs" },
+  "dependencies": { "gamedig": "5.3.3" },
+  "engines": { "node": ">=20" }
+}

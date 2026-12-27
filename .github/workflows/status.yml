@@ -1,0 +1,23 @@
+name: Server status
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: status
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm start
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          GAMEHOT_URL: ${{ vars.GAMEHOT_URL }}
